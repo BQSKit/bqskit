@@ -65,6 +65,7 @@ from bqskit.passes.measure import RestoreMeasurements
 from bqskit.passes.noop import NOOPPass
 from bqskit.passes.partitioning.quick import QuickPartitioner
 from bqskit.passes.partitioning.single import GroupSingleQuditGatePass
+from bqskit.passes.processing.linear import LinearResynthesisPass
 from bqskit.passes.processing.scan import ScanningGateRemovalPass
 from bqskit.passes.retarget.auto import AutoRebase2QuditGatePass
 from bqskit.passes.retarget.general import GeneralSQDecomposition
@@ -828,7 +829,7 @@ def _circuit_workflow(
         error_threshold,
         error_sim_size,
     )
-    workflow += [RestoreMeasurements()]
+    workflow += [RestoreMeasurements(), LinearResynthesisPass()]
     return Workflow(workflow, name='Off-the-Shelf Circuit Compilation')
 
 
