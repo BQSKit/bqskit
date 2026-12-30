@@ -17,7 +17,6 @@ from bqskit.ir.gate import Gate
 from bqskit.ir.gates.barrier import BarrierPlaceholder
 from bqskit.ir.gates.circuitgate import CircuitGate
 from bqskit.ir.gates.composed.controlled import ControlledGate
-from bqskit.ir.gates.composed.daggergate import DaggerGate
 from bqskit.ir.gates.constant.b import BGate
 from bqskit.ir.gates.constant.ccx import CCXGate
 from bqskit.ir.gates.constant.ch import CHGate
@@ -39,6 +38,7 @@ from bqskit.ir.gates.constant.sqrtcnot import SqrtCNOTGate
 from bqskit.ir.gates.constant.sqrtiswap import SqrtISwapGate
 from bqskit.ir.gates.constant.swap import SwapGate
 from bqskit.ir.gates.constant.sx import SXGate
+from bqskit.ir.gates.constant.sxdg import SXdgGate
 from bqskit.ir.gates.constant.sycamore import SycamoreGate
 from bqskit.ir.gates.constant.t import TGate
 from bqskit.ir.gates.constant.tdg import TdgGate
@@ -249,7 +249,7 @@ class OPENQASMVisitor(Visitor):
         self.gate_defs['yy'] = GateDef('yy', 0, 2, YYGate())
         self.gate_defs['z'] = GateDef('z', 0, 1, ZGate())
         self.gate_defs['zz'] = GateDef('zz', 0, 2, ZZGate())
-        self.gate_defs['sxdg'] = GateDef('sxdg', 0, 1, DaggerGate(SXGate()))
+        self.gate_defs['sxdg'] = GateDef('sxdg', 0, 1, SXdgGate())
         self.gate_defs['c3x'] = GateDef('c3x', 0, 4, ControlledGate(XGate(), 3))
         self.gate_defs['c4x'] = GateDef('c4x', 0, 5, ControlledGate(XGate(), 4))
         self.gate_defs['c3sqrtx'] = GateDef(

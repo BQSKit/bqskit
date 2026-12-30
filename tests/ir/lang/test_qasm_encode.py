@@ -3,6 +3,7 @@ from __future__ import annotations
 from bqskit.ir.circuit import Circuit
 from bqskit.ir.gates import CNOTGate
 from bqskit.ir.gates import Reset
+from bqskit.ir.gates import SXdgGate
 from bqskit.ir.gates import U3Gate
 from bqskit.ir.lang.qasm2 import OPENQASM2Language
 
@@ -55,3 +56,10 @@ class TestCircuitGates:
             'reset q[0];\n'
         )
         assert qasm == expected
+
+
+def test_sxdg_round_trip() -> None:
+    qasm = 'OPENQASM 2.0;\ninclude "qelib1.inc";\nqreg q[1];\nsxdg q[0];\n'
+    circuit = OPENQASM2Language().decode(qasm)
+    assert circuit[0, 0].gate == SXdgGate()
+    assert OPENQASM2Language().encode(circuit) == qasm
